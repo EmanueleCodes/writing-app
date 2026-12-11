@@ -5,8 +5,8 @@
 A minimal, distraction-free writing app in the spirit of iA Writer.
 TanStack Start (React + TypeScript + Vite), running on Cloudflare Workers, notes stored in Cloudflare D1.
 
-- **Focus mode** dims every paragraph except the one you're writing in.
-- **Typewriter mode** keeps the line you're on at ~45% of the screen.
+- **Focus mode** (⌘D cycles it): Sentence, Paragraph or Line. Everything except the sentence, paragraph or line you're on is dimmed.
+- **Typewriter mode** keeps the caret in the middle of the screen; the text moves around it like a carriage.
 - **Three fonts**: Sans (PP Mori), Mono (IBM Plex Mono), Serif (Georgia). Switch from the toolbar.
   PP Mori is a licensed font, so it's used when installed on the device; elsewhere the system sans-serif stands in.
 - Local-first: everything is saved in your browser right away and synced to D1 in the background, so it works offline.
@@ -16,7 +16,7 @@ TanStack Start (React + TypeScript + Vite), running on Cloudflare Workers, notes
 | Keys (Cmd on Mac, Ctrl elsewhere) | Action |
 | --- | --- |
 | ⌘K | New note |
-| ⌘D | Focus mode |
+| ⌘D | Focus: off → sentence → paragraph → line |
 | ⌘J | Typewriter mode |
 | ⌘\ | Show / hide notes |
 | ⌘S | Sync now |

@@ -8,8 +8,13 @@ export const FONTS = [
 ] as const
 export type FontId = (typeof FONTS)[number]['id']
 
-export type FocusMode = 'off' | 'paragraph' | 'line'
-export const nextFocus: Record<FocusMode, FocusMode> = { off: 'paragraph', paragraph: 'line', line: 'off' }
+export type FocusMode = 'off' | 'sentence' | 'paragraph' | 'line'
+export const nextFocus: Record<FocusMode, FocusMode> = {
+  off: 'sentence',
+  sentence: 'paragraph',
+  paragraph: 'line',
+  line: 'off',
+}
 
 export type Prefs = { sidebar: boolean; focus: FocusMode; typewriter: boolean; font: FontId }
 
@@ -26,7 +31,7 @@ export function usePrefs() {
     // Repair values stored by older versions.
     const font = FONTS.some((f) => f.id === p.font) ? p.font : 'mono'
     const raw = p.focus as unknown
-    const focus: FocusMode = raw === true ? 'paragraph' : raw === 'paragraph' || raw === 'line' ? raw : 'off'
+    const focus: FocusMode = raw === true ? 'paragraph' : raw === 'sentence' || raw === 'paragraph' || raw === 'line' ? raw : 'off'
     return { ...p, font, focus }
   })
   useEffect(() => save(KEY, prefs), [prefs])

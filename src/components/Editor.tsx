@@ -54,17 +54,20 @@ export function Editor({ noteId, value, onChange, focusMode, typewriter, scrolle
     let offset = 0
     const out: ReactNode[] = []
     lines.forEach((line, i) => {
-      const cls = [/^#{1,6}(\s|$)/.test(line) ? 'h' : '', focusMode === 'paragraph' && i !== activeLine ? 'dim' : '']
+      const cls = [/^#{1,6}(\s|$)/.test(line) ? 'h' : '', (focusMode === 'paragraph' || focusMode === 'sentence') && i !== activeLine ? 'dim' : '']
         .filter(Boolean)
         .join(' ')
       const nl = i < lines.length - 1 ? '\n' : ''
       if (i === activeLine) {
         const at = caret - offset
+        const [s0, s1] = focusMode === 'sentence' ? sentenceAround(line, at) : [0, line.length]
         out.push(
           <span key={i} className={cls || undefined}>
-            {line.slice(0, at)}
+            {s0 > 0 && <span className="dim">{line.slice(0, s0)}</span>}
+            {line.slice(s0, at)}
             <span ref={caretRef} className="caret-mark" />
-            {line.slice(at)}
+            {line.slice(at, s1)}
+            {s1 < line.length && <span className="dim">{line.slice(s1)}</span>}
             {nl}
           </span>,
         )
@@ -153,4 +156,20 @@ export function Editor({ noteId, value, onChange, focusMode, typewriter, scrolle
       />
     </div>
   )
+}
+
+/** Bounds of the sentence containing `at`: sentences end at . ! ? (plus closing quotes/brackets) followed by whitespace. */
+function sentenceAround(line: string, at: number): [number, number] {
+  const re = /[.!?\u2026]+["'\u2019\u201d)\]]*\s+/g
+  let start = 0
+  let end = line.length
+  for (let m = re.exec(line); m; m = re.exec(line)) {
+    const next = m.index + m[0].length
+    if (next <= at) start = next
+    else {
+      end = m.index + m[0].trimEnd().length
+      break
+    }
+  }
+  return [start, end]
 }

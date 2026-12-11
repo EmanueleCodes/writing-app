@@ -36,9 +36,9 @@ export function Toolbar(p: Props) {
         <button
           className={p.focus !== 'off' ? 'on' : ''}
           onClick={p.onToggleFocus}
-          title="Focus: off → paragraph → line (⌘D)"
+          title="Focus: off → sentence → paragraph → line (⌘D)"
         >
-          {p.focus === 'off' ? 'Focus' : p.focus === 'line' ? 'Focus: Line' : 'Focus: Paragraph'}
+          {p.focus === 'off' ? 'Focus' : `Focus: ${p.focus[0].toUpperCase()}${p.focus.slice(1)}`}
         </button>
         <button className={p.typewriter ? 'on' : ''} onClick={p.onToggleTypewriter} title="Typewriter (⌘J)">
           Typewriter
