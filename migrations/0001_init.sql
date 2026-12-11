@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS notes (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL DEFAULT '',
+  body TEXT NOT NULL DEFAULT '',
+  updated INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS notes_updated ON notes (updated DESC);
