@@ -8,8 +8,7 @@
     {
       "binding": "DB",
       "database_name": "writing-app",
-      // Replace with the id printed by `npx wrangler d1 create writing-app`
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "6df9e24d-8f37-4557-8d2e-86fd7c750c73",
       "migrations_dir": "migrations"
     }
   ]
