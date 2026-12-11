@@ -1,10 +1,11 @@
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
+import type { FocusMode } from '~/lib/prefs'
 
 type Props = {
   noteId: string
   value: string
   onChange: (value: string) => void
-  focusMode: boolean
+  focusMode: FocusMode
   typewriter: boolean
   scrollerRef: RefObject<HTMLDivElement | null>
   onTyping: () => void
@@ -16,6 +17,8 @@ type Props = {
  * styling (dimming for focus mode, bold headings) and tells us where the caret is.
  */
 export function Editor({ noteId, value, onChange, focusMode, typewriter, scrollerRef, onTyping }: Props) {
+  const rootRef = useRef<HTMLDivElement>(null)
+  const mirrorRef = useRef<HTMLDivElement>(null)
   const areaRef = useRef<HTMLTextAreaElement>(null)
   const caretRef = useRef<HTMLSpanElement>(null)
   const [caret, setCaret] = useState(0)
@@ -51,7 +54,7 @@ export function Editor({ noteId, value, onChange, focusMode, typewriter, scrolle
     let offset = 0
     const out: ReactNode[] = []
     lines.forEach((line, i) => {
-      const cls = [/^#{1,6}(\s|$)/.test(line) ? 'h' : '', focusMode && i !== activeLine ? 'dim' : '']
+      const cls = [/^#{1,6}(\s|$)/.test(line) ? 'h' : '', focusMode === 'paragraph' && i !== activeLine ? 'dim' : '']
         .filter(Boolean)
         .join(' ')
       const nl = i < lines.length - 1 ? '\n' : ''
@@ -80,14 +83,38 @@ export function Editor({ noteId, value, onChange, focusMode, typewriter, scrolle
     return out
   }, [value, caret, focusMode])
 
-  // Typewriter scrolling: keep the caret line at ~45% of the viewport.
+  // Line focus: a mask on the mirror keeps only the caret's visual line at full strength.
   useLayoutEffect(() => {
-    if (!typewriter) return
+    const mirror = mirrorRef.current
+    const mark = caretRef.current
+    if (!mirror) return
+    if (focusMode !== 'line' || !mark) {
+      mirror.style.maskImage = ''
+      return
+    }
+    const lh = parseFloat(getComputedStyle(mirror).lineHeight)
+    const top = Math.round(mark.offsetTop / lh) * lh
+    const dim = 'rgba(0,0,0,0.26)'
+    mirror.style.maskImage = `linear-gradient(to bottom, ${dim} ${top}px, #000 ${top}px, #000 ${top + lh}px, ${dim} ${top + lh}px)`
+  }, [caret, value, focusMode])
+
+  // Typewriter: the page moves, the caret stays in the middle of the screen,
+  // vertically and horizontally, like a carriage.
+  useLayoutEffect(() => {
+    const root = rootRef.current
     const scroller = scrollerRef.current
     const mark = caretRef.current
-    if (!scroller || !mark) return
-    const top = mark.getBoundingClientRect().top - scroller.getBoundingClientRect().top
-    scroller.scrollTop += top - scroller.clientHeight * 0.45
+    if (!root) return
+    if (!typewriter || !scroller || !mark) {
+      root.style.transform = ''
+      return
+    }
+    // offsetLeft/offsetTop ignore transforms, so the maths is stable mid-animation.
+    const lh = parseFloat(getComputedStyle(mirrorRef.current ?? root).lineHeight) || 0
+    const x = root.offsetLeft + mark.offsetLeft
+    const y = root.offsetTop + Math.round(mark.offsetTop / (lh || 1)) * lh
+    root.style.transform = `translateX(${Math.round(scroller.clientWidth / 2 - x)}px)`
+    scroller.scrollTop = y + lh / 2 - scroller.clientHeight / 2
   }, [caret, value, typewriter, scrollerRef])
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -104,8 +131,8 @@ export function Editor({ noteId, value, onChange, focusMode, typewriter, scrolle
   }
 
   return (
-    <div className="editor">
-      <div className="mirror" aria-hidden="true">
+    <div ref={rootRef} className={`editor${typewriter ? ' carriage' : ''}`}>
+      <div ref={mirrorRef} className="mirror" aria-hidden="true">
         {mirror}
       </div>
       <textarea

@@ -60,16 +60,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .with-sidebar .main { margin-left: var(--sidebar); }
 
-.scroller { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; }
+.scroller { position: relative; flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; }
 .page {
   max-width: calc(var(--measure) + 64px);
   margin: 0 auto;
   padding: 16vh 32px 40vh;
 }
-.scroller.typewriter .page { padding-top: 45vh; padding-bottom: 55vh; }
+.scroller.typewriter .page { padding-top: 50vh; padding-bottom: 50vh; }
 
 /* ---------- editor: textarea over mirror ---------- */
 .editor { position: relative; }
+.editor.carriage { transition: transform 0.12s ease-out; will-change: transform; }
 .mirror, .input {
   font-family: var(--font);
   font-size: var(--size);

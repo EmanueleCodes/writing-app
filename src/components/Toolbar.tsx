@@ -1,9 +1,9 @@
-import { FONTS, type FontId } from '~/lib/prefs'
+import { FONTS, type FocusMode, type FontId } from '~/lib/prefs'
 
 type Props = {
   faded: boolean
   sidebar: boolean
-  focus: boolean
+  focus: FocusMode
   typewriter: boolean
   font: FontId
   onToggleSidebar: () => void
@@ -33,8 +33,12 @@ export function Toolbar(p: Props) {
         <button className={p.sidebar ? 'on' : ''} onClick={p.onToggleSidebar} title="Notes (⌘\)">
           Notes
         </button>
-        <button className={p.focus ? 'on' : ''} onClick={p.onToggleFocus} title="Focus (⌘D)">
-          Focus
+        <button
+          className={p.focus !== 'off' ? 'on' : ''}
+          onClick={p.onToggleFocus}
+          title="Focus: off → paragraph → line (⌘D)"
+        >
+          {p.focus === 'off' ? 'Focus' : p.focus === 'line' ? 'Focus: Line' : 'Focus: Paragraph'}
         </button>
         <button className={p.typewriter ? 'on' : ''} onClick={p.onToggleTypewriter} title="Typewriter (⌘J)">
           Typewriter

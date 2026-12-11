@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { usePrefs } from '~/lib/prefs'
+import { nextFocus, usePrefs } from '~/lib/prefs'
 import { titleOf } from '~/lib/text'
 import { useNotes } from '~/lib/useNotes'
 import { Editor } from './Editor'
@@ -18,7 +18,8 @@ export function App() {
   const { active } = store
 
   const toggle = useCallback(
-    (key: 'sidebar' | 'focus' | 'typewriter') => setPrefs((p) => ({ [key]: !p[key] })),
+    (key: 'sidebar' | 'focus' | 'typewriter') =>
+      setPrefs((p) => (key === 'focus' ? { focus: nextFocus[p.focus] } : { [key]: !p[key] })),
     [setPrefs],
   )
 
@@ -71,7 +72,7 @@ export function App() {
   if (!store.token) return <Unlock onUnlock={store.verify} />
 
   return (
-    <div className={`app font-${prefs.font}${prefs.sidebar ? ' with-sidebar' : ''}${prefs.focus ? ' focus' : ''}`}>
+    <div className={`app font-${prefs.font}${prefs.sidebar ? ' with-sidebar' : ''}${prefs.focus !== 'off' ? ' focus' : ''}`}>
       <Sidebar
         open={prefs.sidebar}
         notes={store.notes}
