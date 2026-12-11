@@ -1,8 +1,9 @@
 @import '@fontsource/ibm-plex-mono/400.css';
 @import '@fontsource/ibm-plex-mono/700.css';
-@import '@fontsource/ia-writer-duo/400.css';
-@import '@fontsource/ia-writer-duo/700.css';
-@import '@fontsource-variable/newsreader/index.css';
+
+/* PP Mori is a licensed font: it's used when installed on the device, otherwise a system sans takes over. */
+@font-face { font-family: 'Mori'; src: local('PP Mori'), local('PPMori-Regular'), local('PP Mori Regular'); font-weight: 400; }
+@font-face { font-family: 'Mori'; src: local('PP Mori SemiBold'), local('PPMori-SemiBold'), local('PP Mori Bold'), local('PPMori-Bold'); font-weight: 700; }
 
 :root {
   --bg: #f7f6f3;
@@ -45,8 +46,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- fonts: three, opinionated ---------- */
 .app, .font-mono { --font: 'IBM Plex Mono', ui-monospace, monospace; --size: 17.5px; --lh: 1.7; --measure: 700px; }
-.font-duo { --font: 'iA Writer Duo', 'IBM Plex Mono', monospace; --size: 17.5px; --lh: 1.7; --measure: 700px; }
-.font-serif { --font: 'Newsreader Variable', Georgia, serif; --size: 21px; --lh: 1.6; --measure: 660px; }
+.font-sans { --font: 'Mori', 'PP Mori', ui-sans-serif, -apple-system, 'Segoe UI', sans-serif; --size: 18px; --lh: 1.65; --measure: 680px; }
+.font-serif { --font: Georgia, 'Times New Roman', serif; --size: 19px; --lh: 1.65; --measure: 680px; }
 
 /* ---------- layout ---------- */
 .app { height: 100dvh; position: relative; }
@@ -87,8 +88,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .mirror span { transition: color 0.18s ease; }
 .mirror .dim { color: var(--dim); }
 .mirror .h { font-weight: 700; }
-/* Newsreader's bold is wider than regular, so fake the weight to keep the overlay aligned. */
-.font-serif .mirror .h { font-weight: inherit; -webkit-text-stroke: 0.035em currentColor; }
+/* Proportional bolds are wider than regular, so fake the weight to keep the overlay aligned. */
+.font-sans .mirror .h, .font-serif .mirror .h { font-weight: inherit; -webkit-text-stroke: 0.035em currentColor; }
 .caret-mark { display: inline; }
 
 .input {
@@ -125,8 +126,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .toolbar button.on { color: var(--fg); }
 .toolbar .fonts { padding-right: 18px; border-right: 1px solid var(--line); }
 .fonts .font-mono { font-family: 'IBM Plex Mono', monospace; }
-.fonts .font-duo { font-family: 'iA Writer Duo', monospace; }
-.fonts .font-serif { font-family: 'Newsreader Variable', serif; font-size: 14px; }
+.fonts .font-sans { font-family: 'Mori', 'PP Mori', ui-sans-serif, sans-serif; }
+.fonts .font-serif { font-family: Georgia, serif; }
 .status { bottom: 12px; font-variant-numeric: tabular-nums; }
 .sync-offline, .sync-error { color: #d28b26; }
 
@@ -219,7 +220,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .page { padding: 12vh 20px 40vh; }
   .toolbar .fonts { display: none; }
   .app { --size: 16.5px; }
-  .font-serif { --size: 19px; }
+  .font-sans { --size: 17px; }
+  .font-serif { --size: 18px; }
 }
 
 /* ---------- unlock ---------- */

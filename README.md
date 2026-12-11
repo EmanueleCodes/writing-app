@@ -7,7 +7,8 @@ TanStack Start (React + TypeScript + Vite), running on Cloudflare Workers, notes
 
 - **Focus mode** dims every paragraph except the one you're writing in.
 - **Typewriter mode** keeps the line you're on at ~45% of the screen.
-- **Three fonts**: Mono (IBM Plex Mono), Duo (iA Writer Duo), Serif (Newsreader). Switch from the toolbar.
+- **Three fonts**: Sans (PP Mori), Mono (IBM Plex Mono), Serif (Georgia). Switch from the toolbar.
+  PP Mori is a licensed font, so it's used when installed on the device; elsewhere the system sans-serif stands in.
 - Local-first: everything is saved in your browser right away and synced to D1 in the background, so it works offline.
 
 ## Shortcuts

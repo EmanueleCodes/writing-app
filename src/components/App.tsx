@@ -31,6 +31,11 @@ export function App() {
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }, [active])
 
+  // Installable PWA + offline shell (production only, so dev HMR isn't cached).
+  useEffect(() => {
+    if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {})
+  }, [])
+
   // Keyboard shortcuts.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
